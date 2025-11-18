@@ -106,13 +106,24 @@
    * Auto generate the carousel indicators
    */
   document.querySelectorAll('.carousel-indicators').forEach((carouselIndicator) => {
-    carouselIndicator.closest('.carousel').querySelectorAll('.carousel-item').forEach((carouselItem, index) => {
-      if (index === 0) {
-        carouselIndicator.innerHTML += `<li data-bs-target="#${carouselIndicator.closest('.carousel').id}" data-bs-slide-to="${index}" class="active"></li>`;
-      } else {
-        carouselIndicator.innerHTML += `<li data-bs-target="#${carouselIndicator.closest('.carousel').id}" data-bs-slide-to="${index}"></li>`;
-      }
-    });
+    if (carouselIndicator.children.length === 0) {
+      const carousel = carouselIndicator.closest('.carousel');
+      carousel.querySelectorAll('.carousel-item').forEach((carouselItem, index) => {
+        if (index === 0) {
+          carouselIndicator.innerHTML += `<li data-bs-target="#${carousel.id}" data-bs-slide-to="${index}" class="active"></li>`;
+        } else {
+          carouselIndicator.innerHTML += `<li data-bs-target="#${carousel.id}" data-bs-slide-to="${index}"></li>`;
+        }
+      });
+
+      // Update active indicator on slide change
+      carousel.addEventListener('slide.bs.carousel', (event) => {
+        const indicators = carousel.querySelectorAll('.carousel-indicators li');
+        indicators.forEach((indicator, index) => {
+          indicator.classList.toggle('active', index === event.to);
+        });
+      });
+    }
   });
 
   /**
